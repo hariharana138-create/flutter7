@@ -1,0 +1,740 @@
+Program-1:Hello world 
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+	return MaterialApp(
+  	home:Scaffold(
+    	appBar: AppBar(
+      	title:const Text("Text widget example")
+    	),
+    	body:const Center(
+      	child: Text(
+        	"Hello World! This is a text widget",
+        	style: TextStyle(
+          	fontSize: 35,
+          	color: Colors.purple,
+          	fontWeight: FontWeight.w700,
+          	fontStyle: FontStyle.italic,
+          	letterSpacing: 8,
+          	wordSpacing: 20,
+          	backgroundColor: Colors.yellow,
+        	),
+      	),
+    	)
+  	)
+	);
+  }
+}
+
+Program-2:Banner widget
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+	return MaterialApp(
+  	title: 'Flutter Banner Demo',
+  	home: Scaffold(
+    	appBar:AppBar(
+      	title: const Text('Banner widget example'),
+    	),
+    	body: Center(
+      	child: Banner(
+        	message: "SALE",
+        	location: BannerLocation.topEnd,
+        	color: Colors.red,
+        	child: Container(
+          	margin: const EdgeInsets.all(10.0),
+          	color:Colors.yellow,
+          	height: 100,
+          	width: 200,
+          	child: const Center(
+            	child: Text("Product Details here"),
+          	)
+        	),
+      	),
+    	)
+  	)
+ 
+	);
+  }
+}
+
+Program-3:listview and widget 
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+	return MaterialApp(
+  	title: 'Image Import Demo',
+  	home: Scaffold(
+    	appBar: AppBar(
+      	title: const Text('Network and flutter images in ListView'),
+        ),
+    	body: ListView(
+      	padding: const EdgeInsets.all(16.0),
+      	children: [
+        	ListTile(
+          	title: const Text('Local Asset Image'),
+          	subtitle: Image.asset(
+            	'assets/Images/my_image.jpg',
+            	width: 300,
+            	height: 300,
+          	),
+        	),
+        	const SizedBox(height: 20),
+ListTile(
+        	title: const Text('Network Image'),
+   	     subtitle: Image.network(
+           'https://plus.unsplash.com/premium_photo-1669839774885-b1958e625b5e?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8anBnfGVufDB8fDB8fHww', 	
+                         	width: 300,
+           	 height: 300,
+         	    ),
+        	),
+      	],   	
+   	 ),
+  	),
+	);
+  }
+}
+
+Program-4:AppBar with action
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+ 
+  @override
+  Widget build(BuildContext context) {
+	return MaterialApp(
+  	home: const HomePage(),
+  	debugShowCheckedModeBanner: false,
+	);
+  }
+}
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+class _HomePageState extends State<HomePage> {
+  String message = "This is a sample flutter app displaying an AppBar with action icons"
+  	"and a small paragraph as the main content.";
+  void _onSearch() {
+	setState(() {
+  	message = "Searching...";
+	});
+  }
+  void _onSend(){
+	setState(() {
+  	message = "Message sent";
+	});
+  }
+  @override
+  Widget build(BuildContext context) {
+	return Scaffold(
+  	appBar: AppBar(
+    	title:const Text("Simple AppBar"),
+    	actions: [
+      	IconButton(
+        	icon: const Icon(Icons.search),
+        	onPressed: _onSearch,
+      	),
+      	IconButton(
+        	icon: const Icon(Icons.send),
+        	onPressed:_onSend,
+      	),
+    	],
+  	),
+  	body: Padding(
+    	padding: const EdgeInsets.all(16.0),
+    	child: Text(
+      	message,
+      	style: const TextStyle(fontSize: 16),
+    	), // This trailing comma makes auto-formatting nicer for build methods.
+  	),
+	);
+  }
+}
+
+Program-5:Welcome user
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+	return MaterialApp(
+  	title: 'Welcome App',
+  	theme: ThemeData(
+    	primarySwatch: Colors.blue,
+  	),
+  	home: const WelcomeScreen(),
+	);
+  }
+}
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+	return Scaffold(
+    	appBar: AppBar(
+      	title: const Text('Welcome'),
+    	),
+    	body: const Center(
+        	child: Column(
+          	mainAxisAlignment: MainAxisAlignment.center,
+          	children: <Widget>[
+            	Icon(
+              	Icons.waving_hand,
+              	size:50.0,
+              	color:Colors.blue,
+            	),
+            	SizedBox(height: 20.0),
+            	Text(
+              	'Welcome User!',
+              	style: TextStyle(
+                	fontSize: 24.0,
+                	fontWeight: FontWeight.bold,
+              	),
+            	),
+            	SizedBox(height: 10.0),
+            	Text(
+              	'We are glad to have you here',
+              	style: TextStyle(fontSize: 16.0),
+            	),
+          	],
+        	)
+        )
+	);
+  }
+}
+ 
+
+Program-6:pick image from gallery
+import 'dart:typed_data';
+import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
+void main() => runApp(const MyApp());
+class MyApp extends StatelessWidget {
+ const MyApp({super.key});
+ @override
+ Widget build(BuildContext context) => const MaterialApp(
+     debugShowCheckedModeBanner: false, home: HomePage());
+}
+class HomePage extends StatefulWidget {
+ const HomePage({super.key});
+ @override
+ State<HomePage> createState() => _HomePageState();
+}
+class _HomePageState extends State<HomePage> {
+ Uint8List? image;
+ pickImage() async {
+   var res = await FilePicker.platform.pickFiles(type: FileType.image, withData: true);
+   if (res != null && res.files.first.bytes != null) setState(() => image = res.files.first.bytes);
+ }
+ @override
+ Widget build(BuildContext context) {
+
+   return Scaffold(
+     backgroundColor: Colors.lightBlue[100],
+     appBar: AppBar(title: const Text('Gallery App'), backgroundColor: Colors.blue[400],
+         centerTitle: true),
+     body: SafeArea(
+       child: Column(
+         mainAxisAlignment: MainAxisAlignment.center,
+         children: [
+           Expanded(
+             child: Center(
+               child: Container(
+                 width: 300, height: 400,
+                 decoration: BoxDecoration(color: Colors.white, borderRadius:
+                 BorderRadius.circular(16),
+                     boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 8, offset:
+                     Offset(2,2))]),
+                 child: Center(
+                   child: image == null
+                       ? const Text('No Image Selected', style: TextStyle(fontSize: 18))
+                       : Image.memory(image!, width: 250, fit: BoxFit.contain),
+                 ),
+               ),
+             ),
+           ),
+           Padding(
+             padding: const EdgeInsets.only(bottom: 20),
+             child: ElevatedButton.icon(
+
+               onPressed: pickImage, icon: const Icon(Icons.image), label: const Text('Pick Image'),
+                 style: ElevatedButton.styleFrom(backgroundColor: Colors.blue[400], padding:
+                 const EdgeInsets.symmetric(horizontal: 24, vertical: 12), textStyle: const TextStyle(fontSize:
+                 16)),
+             ),
+           ),
+         ],
+       ),
+     ),
+   );
+ }
+}
+ 
+Pubspec.yaml
+dependencies:
+ flutter:
+   sdk: flutter
+
+
+ # The following adds the Cupertino Icons font to your application.
+ # Use with the CupertinoIcons class for iOS style icons.
+ cupertino_icons: ^1.0.6
+ file_picker: ^6.1.1
+
+
+Program-7: user action and smilies
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+	return MaterialApp(
+  	home: SmileyApp(),
+  	debugShowCheckedModeBanner: false,
+	);
+  }
+}
+class SmileyApp extends StatefulWidget {
+  const SmileyApp({super.key});
+  @override
+  State<SmileyApp> createState() => _SmileyAppState();
+}
+class _SmileyAppState extends State<SmileyApp> {
+  String s = '🙂';
+  @override
+  Widget build(BuildContext context) => Scaffold(
+	appBar: AppBar(title: const Text('Smilies')),
+	body: Center(
+  	child: Column(and 
+    	mainAxisAlignment: MainAxisAlignment.center,
+    	children: [
+      	Text(s, style: const TextStyle(fontSize: 80)),
+      	ElevatedButton(onPressed: () => setState(() => s = '😄'), child: const Text('Happy')),
+      	ElevatedButton(onPressed: () => setState(() => s = '😔'), child: const Text('sad')),
+      	ElevatedButton(onPressed: () => setState(() => s = '😠'), child: const Text('angry'))
+    	],
+  	),
+	),
+  );
+}
+
+Program-8: calculator
+import 'package:flutter/material.dart';
+
+void main() {
+ runApp(SimpleCalculator());
+}
+
+class SimpleCalculator extends StatelessWidget {
+ @override
+ Widget build(BuildContext context) {
+   return MaterialApp(
+     home: CalculatorScreen(),
+   );
+ }
+}
+
+class CalculatorScreen extends StatefulWidget {
+ @override
+ _CalculatorScreenState createState() => _CalculatorScreenState();
+}
+
+class _CalculatorScreenState extends State<CalculatorScreen> {
+ final TextEditingController num1Controller = TextEditingController();
+ final TextEditingController num2Controller = TextEditingController();
+ String result = "";
+
+ void calculate(String operation) {
+   double num1 = double.tryParse(num1Controller.text) ?? 0;
+   double num2 = double.tryParse(num2Controller.text) ?? 0;
+   double res = 0;
+
+   switch (operation) {
+     case '+':
+       res = num1 + num2;
+       break;
+     case '-':
+       res = num1 - num2;
+       break;
+     case '*':
+       res = num1 * num2;
+       break;
+     case '/':
+       res = num2 != 0 ? num1 / num2 : double.nan;
+       break;
+   }
+
+   setState(() {
+     result = "Result: $res";
+   });
+ }
+
+ @override
+ Widget build(BuildContext context) {
+   return Scaffold(
+     appBar: AppBar(title: Text("Simple Calculator")),
+     body: Padding(
+       padding: const EdgeInsets.all(16.0),
+       child: Column(
+         children: [
+           TextField(
+             controller: num1Controller,
+             keyboardType: TextInputType.number,
+             decoration: InputDecoration(labelText: "Enter first number"),
+           ),
+           TextField(
+             controller: num2Controller,
+             keyboardType: TextInputType.number,
+             decoration: InputDecoration(labelText: "Enter second number"),
+           ),
+           SizedBox(height: 20),
+           Row(
+             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+             children: [
+               ElevatedButton(onPressed: () => calculate('+'), child: Text("+")),
+               ElevatedButton(onPressed: () => calculate('-'), child: Text("-")),
+               ElevatedButton(onPressed: () => calculate('*'), child: Text("*")),
+               ElevatedButton(onPressed: () => calculate('/'), child: Text("/")),
+             ],
+           ),
+           SizedBox(height: 20),
+           Text(result, style: TextStyle(fontSize: 20)),
+         ],
+       ),
+     ),
+   );
+ }
+}
+Program 9 send mail
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+	return MaterialApp(
+  	debugShowCheckedModeBanner: false,
+  	home: const GmailComposePage(),
+	);
+  }
+}
+class GmailComposePage extends StatefulWidget {
+  const GmailComposePage({super.key});
+ 
+  @override
+  State<GmailComposePage> createState() => _GmailComposePageState();
+}
+class _GmailComposePageState extends State<GmailComposePage> {
+  final fromController = TextEditingController();
+  final toController = TextEditingController();
+  final ccController = TextEditingController();
+  final bccController = TextEditingController();
+  final subjectController = TextEditingController();
+  final bodyController = TextEditingController();
+  void sendMail() {   ScaffoldMessenger.of(context).showSnackBar(
+  	const SnackBar(
+    	content: Text("📧 Email sent"),
+    	duration: Duration(seconds: 2),
+  	),
+	);
+  }
+  Widget mailField(String hint, TextEditingController controller,
+  	{bool multiline = false}) {
+	return TextField(
+  	controller: controller,
+  	maxLines: multiline ? null : 1,
+  	decoration: InputDecoration(
+    	hintText: hint,
+    	border: InputBorder.none,
+    	contentPadding: const EdgeInsets.symmetric(vertical: 12),
+  	),
+	);
+  }
+  @override
+  Widget build(BuildContext context) {
+	return Scaffold(
+  	appBar: AppBar(
+    	backgroundColor: Colors.white,
+    	elevation: 1,
+    	leading: IconButton(
+      	icon: const Icon(Icons.close, color: Colors.black),
+      	onPressed: () {},
+    	),
+    	title: const Text(
+      	"Compose",
+      	style: TextStyle(color: Colors.black),
+    	),
+    	actions: [
+      	IconButton(
+  	      icon: const Icon(Icons.send, color: Colors.blue),
+        	onPressed: sendMail,
+      	),
+    	],
+  	),
+  	body: Padding(
+    	padding: const EdgeInsets.symmetric(horizontal: 16),
+    	child: Column(
+      	children: [
+   	     mailField("From", fromController),
+        	const Divider(height: 1),
+        	mailField("To", toController),
+        	const Divider(height: 1),
+        	mailField("Cc", ccController),
+        	const Divider(height: 1),
+        	mailField("Bcc", bccController),
+        	const Divider(height: 1),
+        	mailField("Subject", subjectController),
+        	const Divider(height: 1),
+        	Expanded(
+          	child: mailField(
+            	"Compose email",
+            	bodyController,
+            	multiline: true,
+          	),
+        	),
+      	],
+    	),
+  	),
+	);
+  }
+}
+Pubspec.yaml
+dependencies:
+ flutter:
+   sdk: flutter
+ url_launcher: ^6.3.1
+
+Program 10:play video
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:video_player/video_player.dart';
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+ 
+  @override
+  Widget build(BuildContext context) {
+	return const MaterialApp(
+  	debugShowCheckedModeBanner: false,
+  	home: VideoScreen(),
+	);
+  }
+}
+class VideoScreen extends StatefulWidget {
+  const VideoScreen({super.key});
+  @override
+  State<VideoScreen> createState() => _VideoScreenState();
+}
+class _VideoScreenState extends State<VideoScreen> {
+  VideoPlayerController? _controller;
+  bool isLoading = false;
+ 
+  Future<void> pickVideo() async {
+	FilePickerResult? result =
+	await FilePicker.platform.pickFiles(type: FileType.video);
+	if (result != null && result.files.single.path != null) {
+  	File file = File(result.files.single.path!);
+  	_controller?.dispose();
+  	setState(() {
+    	isLoading = true;
+  	});
+  	_controller = VideoPlayerController.file(file);
+  	await _controller!.initialize();
+  	setState(() {
+    	isLoading = false;
+  	});
+  	_controller!.play();
+	}
+  }
+  @override
+  void dispose() {
+	_controller?.dispose();
+	super.dispose();
+  }
+  @override
+  Widget build(BuildContext context) {
+	return Scaffold(
+  	appBar: AppBar(title: const Text("Simple Video Player")),
+  	body: Center(
+    	child: Column(
+      	mainAxisAlignment: MainAxisAlignment.center,
+      	children: [
+  	      ElevatedButton(
+          	onPressed: pickVideo,
+          	child: const Text("Select Video"),
+        	),
+        	const SizedBox(height: 20),
+ 
+        	if (isLoading)
+          	const CircularProgressIndicator()
+        	else if (_controller != null &&
+                _controller!.value.isInitialized)
+          	SizedBox(
+            	width: 600,   // smaller size = better performance
+            	height: 350,
+            	child: VideoPlayer(_controller!),
+          	)
+        	else
+          	const Text("No video selected"),
+        	const SizedBox(height: 20),
+ 
+        	if (_controller != null)
+          	Row(
+            	mainAxisAlignment: MainAxisAlignment.center,
+      	      children: [
+              	IconButton(
+                	icon: Icon(
+                      _controller!.value.isPlaying
+                      	? Icons.pause
+                      	: Icons.play_arrow,
+                	),
+            	    onPressed: () {
+                  	setState(() {
+                        _controller!.value.isPlaying
+                        	? _controller!.pause()
+                        	: _controller!.play();
+                  	});
+                	},
+              	),
+            	],
+          	),
+      	],
+    	),
+  	),
+	);
+  }
+}
+Program 11 load web page
+import 'package:flutter/material.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+// This import is vital for the web implementation to register itself
+import 'package:webview_flutter_web/webview_flutter_web.dart';
+import 'package:flutter/foundation.dart'; // Required for kIsWeb
+ 
+void main() {
+  runApp(const MaterialApp(
+	debugShowCheckedModeBanner: false,
+	home: WebViewWebPage(),
+  ));
+}
+ 
+class WebViewWebPage extends StatefulWidget {
+  const WebViewWebPage({super.key});
+ 
+  @override
+  State<WebViewWebPage> createState() => _WebViewWebPageState();
+}
+ 
+class _WebViewWebPageState extends State<WebViewWebPage> {
+  late final WebViewController _controller;
+ 
+  @override
+  void initState() {
+	super.initState();
+	_controller = WebViewController();
+	if (!kIsWeb) {
+      _controller.setJavaScriptMode(JavaScriptMode.unrestricted);
+	}
+	_controller.loadRequest(Uri.parse('https://www.wikipedia.org'));
+  }
+ 
+  @override
+  Widget build(BuildContext context) {
+	return Scaffold(
+  	appBar: AppBar(title: const Text("Chrome WebView")),
+  	body: WebViewWidget(controller: _controller),
+	);
+  }
+}
+ dependencies:
+ flutter:
+ sdk: flutter
+
+ webview_flutter: ^4.7.0
+ webview_flutter_web: ^0.2.2+4
+Program 12: bio data 
+import 'package:flutter/material.dart';
+void main() => runApp(MaterialApp(home: BioForm()));
+class BioForm extends StatefulWidget {
+  @override
+  _BioFormState createState() => _BioFormState();
+}
+ 
+class _BioFormState extends State<BioForm> {
+  final _key = GlobalKey<FormState>();
+  final Map<String, String> data = {}; // Stores all inputs
+  final fields = ['Name', 'Email', 'Phone', 'Address', 'DOB', 'Gender'];
+ 
+  void save() {
+	if (_key.currentState!.validate()) {
+  	_key.currentState!.save();
+  	print("Saved Data: $data");
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Bio-Data Saved!')));
+	}
+  }
+ 
+  @override
+  Widget build(BuildContext context) {
+	return Scaffold(
+  	appBar: AppBar(title: Text("Bio-Data")),
+  	body: Form(
+    	key: _key,
+    	child: ListView(
+      	padding: EdgeInsets.all(20),
+      	children: [
+        	for (var f in fields) ...[
+          	TextFormField(
+            	decoration: InputDecoration(labelText: f, border: OutlineInputBorder()),
+            	validator: (v) => v!.isEmpty ? 'Enter $f' : null,
+            	onSaved: (v) => data[f] = v!,
+          	),
+          	SizedBox(height: 10),
+        	],
+        	ElevatedButton(onPressed: save, child: Text("SUBMIT")),
+      	],
+    	),
+  	),
+	);
+  }
+}
+
+
+
+
+
+
+
